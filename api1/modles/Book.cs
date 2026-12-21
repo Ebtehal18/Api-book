@@ -7,4 +7,10 @@
         public string Author { get; set; }= null!;
         public int YearOfPublish { get; set; }
     }
+    public class CreateBookDto
+    {
+        public string Title { get; set; } = "";
+        public string Author { get; set; } = "";
+        public int YearOfPublish { get; set; }
+    }
 }
