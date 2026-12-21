@@ -19,25 +19,24 @@ namespace api1
             builder.Services.AddDbContext<Context>  (options =>
             {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
-            }); 
+            });
 
 
-
+          
             var app = builder.Build();// after this line is pipeline  and before this line is the config 
 
-            // Configure the HTTP request pipeline.
-            if (app.Environment.IsDevelopment())
+            using (var scope = app.Services.CreateScope())
             {
-                app.MapOpenApi();
+                var db = scope.ServiceProvider.GetRequiredService<Context>();
+                db.Database.Migrate();
             }
 
+            app.MapOpenApi();
+            app.UseSwaggerUI(o => o.SwaggerEndpoint("/openapi/v1.json", "api1"));
+
             app.UseHttpsRedirection();
-
             app.UseAuthorization();
-
-
             app.MapControllers();
-
             app.Run();
         }
     }
