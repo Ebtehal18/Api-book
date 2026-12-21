@@ -29,15 +29,38 @@ namespace api1.Controllers
             return Ok(book);
         }
         [HttpPost]
-        public async Task<ActionResult<Book>> CreateBook(Book book)
+        //public async Task<ActionResult<Book>> CreateBook(CreateBookDto book)
+        //{
+        //    if (book is null)
+        //    {
+        //        return BadRequest();//400
+        //    }
+        //    _context.Books.Add(book);
+        //    await _context.SaveChangesAsync();
+        //    return CreatedAtAction(nameof(GetBookById), new { id = book.Id }, book);
+        //}
+        [HttpPost]
+        public async Task<ActionResult<Book>> CreateBook(CreateBookDto dto)
         {
-            if (book is null)
+            var book = new Book
             {
-                return BadRequest();//400
-            }
+                Title = dto.Title,
+                Author = dto.Author,
+                YearOfPublish = dto.YearOfPublish
+            };
+
             _context.Books.Add(book);
             await _context.SaveChangesAsync();
-            return CreatedAtAction(nameof(GetBookById), new { id = book.Id }, book);
+
+            var result = new Book
+            {
+                Id = book.Id,
+                Title = book.Title,
+                Author = book.Author,
+                YearOfPublish = book.YearOfPublish
+            };
+
+            return CreatedAtAction(nameof(GetBookById), new { id = book.Id }, result);
         }
         [HttpPut("{id}")]
         public async Task<IActionResult>     UpdateBook(int id, Book updatedbook)
