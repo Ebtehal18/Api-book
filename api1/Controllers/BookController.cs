@@ -63,14 +63,14 @@ namespace api1.Controllers
             return CreatedAtAction(nameof(GetBookById), new { id = book.Id }, result);
         }
         [HttpPut("{id}")]
-        public async Task<IActionResult>     UpdateBook(int id, Book updatedbook)
+        public async Task<IActionResult>     UpdateBook(int id, CreateBookDto updatedbook)
         {
             var existingBook = await _context.Books.FirstOrDefaultAsync(b => b.Id == id);
             if (existingBook is null)
             {
                 return NotFound(); //404
             }
-            existingBook.Id = updatedbook.Id;
+            //existingBook.Id = updatedbook.Id;
             existingBook.Title = updatedbook.Title;
             existingBook.Author = updatedbook.Author;
             existingBook.YearOfPublish = updatedbook.YearOfPublish;
